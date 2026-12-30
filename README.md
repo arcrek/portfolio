@@ -12,7 +12,7 @@ Written from the perspective of an ICT student in Vietnam building backend servi
   - Inline SVG icons (`Icon.astro`) and self-hosted variable fonts (`Plus Jakarta Sans` + `JetBrains Mono`) with zero external font requests.
   - Zero-FOUC theme toggle persisted across Astro `<ClientRouter />` view transitions and `prefers-reduced-motion` support.
 - **Routes & Structure:**
-  - **Projects (`/`):** Masthead with profile summary and stack strip, 3 flagship projects (`VeriKey` [in development, closed source], `TMail`, `Telegram Order Bot`) with interactive diagrams, and 5 expandable project rows (`Xray VLESS Go`, `Outlook Graph Module`, `Canva Automation Suite`, `VMS`, `Price Board`).
+  - **Projects (`/`):** Masthead with profile summary and stack strip, 3 flagship projects (`VeriKey` [in development, open source], `TMail`, `Telegram Order Bot`) with interactive diagrams, and 5 expandable project rows (`Xray VLESS Go`, `Outlook Graph Module`, `Canva Automation Suite`, `VMS`, `Price Board`).
   - **Homelab (`/lab`):** Self-hosted home server topology (`Cloudflare & Traefik`, `AdGuard Home`, `Proxmox VE`, `Docker & Portainer`, `TrueNAS ZFS`), 6-service grid, and side-project workflow.
   - **Compatibility aliases & 404:** `/recruiter` (canonical `/`, `noindex`), `/services` (canonical `/lab`, `noindex`), and custom `/404` page.
 - **Build-Time GitHub Metadata Lookup:**

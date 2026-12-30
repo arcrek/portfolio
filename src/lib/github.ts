@@ -14,6 +14,18 @@ export interface GitHubRepoMeta {
 // Fallback baseline for offline builds or API rate-limited environments
 // ONLY public, verified, non-trivial repositories
 export const FALLBACK_REPOS: Record<string, GitHubRepoMeta> = {
+  "arcrek/VeriKey": {
+    name: "VeriKey",
+    fullName: "arcrek/VeriKey",
+    description: "Unified multi-MCU hardware security key (ESP32-S3 & STM32U585) with zero-install WebUSB Manager — FIDO2/WebAuthn, OpenPGP, PIV, OATH 2FA, signed Dual-OTA & modular OLED/NFC",
+    stars: 0,
+    forks: 0,
+    language: "C",
+    topics: ["hardware-security", "fido2", "webauthn", "esp32-s3", "stm32u585", "webusb"],
+    updatedAt: "2026-12-29T19:48:53Z",
+    htmlUrl: "https://github.com/arcrek/VeriKey",
+    defaultBranch: "main"
+  },
   "arcrek/tmail": {
     name: "tmail",
     fullName: "arcrek/tmail",
