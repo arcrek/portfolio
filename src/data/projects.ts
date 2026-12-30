@@ -28,6 +28,8 @@ export interface ProjectItem {
   howItWorks: string;
   keyHighlights: string[];
   githubUrl?: string;
+  liveUrl?: string;
+  liveLabel?: string;
   architectureFlow?: ArchitectureFlow;
 }
 
@@ -36,23 +38,35 @@ export const CURATED_PROJECTS: ProjectItem[] = [
     id: "verikey",
     index: "01",
     tier: "flagship",
+    repoSlug: "arcrek/VeriKey",
     title: "VeriKey",
     tagline:
-      "An ESP32-S3 hardware security key supporting FIDO2/WebAuthn, OpenPGP, PIV, and OATH 2FA, with a browser Web Manager over WebUSB.",
+      "Open-source multi-MCU hardware security key (ESP32-S3 shipped, STM32U585 / Zephyr + TF-M planned) supporting FIDO2/WebAuthn, OpenPGP, PIV, and OATH 2FA with a live zero-install WebUSB Manager.",
     category: "Hardware Security & Embedded",
     featured: true,
     status: "in-development",
-    sourceVisibility: "closed",
-    techStack: ["C", "ESP-IDF", "ESP32-S3", "FIDO2 / CTAP2", "OpenPGP / PIV", "WebUSB", "React / TypeScript"],
-    whyIBuiltThis:
-      "Commercial hardware security keys are closed black boxes tied to heavy desktop tools. I wanted to build my own multifunction token and manage it straight from the browser with nothing to install.",
-    howItWorks:
-      "ESP32-S3 firmware exposes a USB Composite device (CTAPHID, CCID, and WebUSB) that routes requests into separate cryptographic applets. A static React/TypeScript web app talks directly to the device over WebUSB—no backend required. Currently in active development and closed source.",
-    keyHighlights: [
-      "FIDO2/WebAuthn, OpenPGP, PIV, and OATH 2FA on a single USB Composite device",
-      "Browser-based WebUSB manager built with React and TypeScript, with no server or desktop installer",
-      "Private keys stay isolated on the ESP32-S3 for on-device signing"
+    sourceVisibility: "open",
+    techStack: [
+      "C",
+      "ESP32-S3 / ESP-IDF",
+      "STM32U585 / Zephyr (Planned)",
+      "FIDO2 / CTAP2",
+      "OpenPGP / PIV",
+      "WebUSB",
+      "React / TypeScript"
     ],
+    whyIBuiltThis:
+      "Commercial hardware security keys are closed black boxes tied to heavy vendor tools. I wanted an open-source multifunction token I can audit and port across MCUs—starting on ESP32-S3 and preparing for STM32U585—while managing it straight from the browser with nothing to install.",
+    howItWorks:
+      "The shipped ESP32-S3 baseline (v0.3.0, ESP-IDF + TinyUSB) exposes a USB Composite device (CTAPHID, CCID, and WebUSB) running canokey-core applets with signed Dual-OTA, paired with the live static React/TypeScript Web Manager at verikey.datnd.io.vn. A unified pure-C HAL isolates the applets from hardware to prepare the planned STM32U585 port (Zephyr RTOS + TF-M + MCUboot BL2, with optional NFC and OLED).",
+    keyHighlights: [
+      "FIDO2/WebAuthn, OpenPGP v3.4, PIV, and OATH 2FA on a single USB Composite device (canokey-core)",
+      "Live zero-install WebUSB Manager (verikey.datnd.io.vn) built with React and TypeScript, with no backend",
+      "Shipped ESP32-S3 baseline (v0.3.0, signed Dual-OTA) plus a unified pure-C HAL preparing the planned STM32U585 (Zephyr + TF-M, optional OLED/NFC) target"
+    ],
+    githubUrl: "https://github.com/arcrek/VeriKey",
+    liveUrl: "https://verikey.datnd.io.vn/",
+    liveLabel: "Web Manager",
     architectureFlow: {
       title: "USB Composite Token & WebUSB Flow",
       summary: "Select a stage to see how requests move from the host to the device.",
@@ -63,7 +77,7 @@ export const CURATED_PROJECTS: ProjectItem[] = [
           label: "Host & Browser",
           protocol: "WebAuthn / GPG",
           detail:
-            "Starts passkey sign-in, GPG signing, smart-card operations, or configuration requests from standard OS and browser clients."
+            "Starts passkey sign-in, OpenPGP signing, PIV smart-card operations, OATH 2FA, or configuration requests from standard OS and browser clients."
         },
         {
           id: "usb-composite",
@@ -71,31 +85,31 @@ export const CURATED_PROJECTS: ProjectItem[] = [
           label: "USB Composite",
           protocol: "CTAPHID / CCID",
           detail:
-            "Exposes CTAPHID, CCID smart-card, and WebUSB interfaces together on the ESP32-S3 so browsers and native tools can share one key."
+            "Exposes CTAPHID, CCID smart-card, and WebUSB interfaces together via TinyUSB so browsers, GPG/PIV tools, and the Web Manager share one device."
         },
         {
           id: "security-applets",
           step: "03",
           label: "Security Applets",
-          protocol: "FIDO2 / PIV",
+          protocol: "FIDO2 / OpenPGP",
           detail:
-            "Routes incoming frames to isolated FIDO2, OpenPGP, PIV, and OATH handlers with per-applet PIN and touch checks."
+            "Routes incoming frames to isolated canokey-core applets for FIDO2/WebAuthn, OpenPGP v3.4, PIV, and OATH with per-applet PIN and touch checks."
         },
         {
-          id: "key-envelope",
+          id: "multi-mcu-hal",
           step: "04",
-          label: "Key Storage",
-          protocol: "On-Device",
+          label: "Multi-MCU HAL",
+          protocol: "ESP32-S3 / U585",
           detail:
-            "Keeps private keys inside hardware-protected storage so signing happens on the chip without exposing raw secrets."
+            "Unified pure-C HAL backing the shipped ESP32-S3 baseline (v0.3.0, ESP-IDF, signed Dual-OTA) and preparing the planned STM32U585 port (Zephyr RTOS + TF-M + MCUboot BL2, optional OLED/NFC)."
         },
         {
           id: "web-manager",
           step: "05",
           label: "Web Manager",
-          protocol: "WebUSB",
+          protocol: "WebUSB · Live",
           detail:
-            "Static React and TypeScript interface for configuring applets, reading OATH codes, and checking device status directly over WebUSB."
+            "Live static React and TypeScript interface at verikey.datnd.io.vn for configuring applets, reading OATH codes, and checking device status directly over WebUSB with no backend."
         }
       ]
     }
